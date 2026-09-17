@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-index-tasks-user-created
+      author: XanderGI
+      changes:
+        - createIndex:
+            indexName: idx_tasks_user_id_created_at
+            tableName: tasks
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: created_at
