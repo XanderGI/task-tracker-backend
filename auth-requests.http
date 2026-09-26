@@ -1,0 +1,98 @@
+### Sign up JSON
+POST http://localhost:8080/user
+Content-Type: application/json
+
+{
+  "email": "xander@github.io",
+  "password": "qwerty123"
+}
+
+> {%
+    let token = response.headers.valueOf("Authorization");
+    client.global.set("auth_token", token);
+%}
+
+### Get current user
+GET http://localhost:8080/user
+Authorization: {{auth_token}}
+
+### Sign up x-www-form-urlencoded
+POST http://localhost:8080/user
+Content-Type: application/x-www-form-urlencoded
+
+email=xanderX@github.io&password=qwertyX123
+
+> {%
+    let token = response.headers.valueOf("Authorization");
+    client.global.set("auth_token", token);
+%}
+
+### Get current user
+GET http://localhost:8080/user
+Authorization: {{auth_token}}
+
+### Sign in JSON
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "email": "xander@github.io",
+  "password": "qwerty123"
+}
+
+> {%
+    let token = response.headers.valueOf("Authorization");
+    client.global.set("auth_token", token);
+%}
+
+### Get current user
+GET http://localhost:8080/user
+Authorization: {{auth_token}}
+
+### Sign in x-www-form-urlencoded
+POST http://localhost:8080/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+email=xanderX@github.io&password=qwertyX123
+
+> {%
+    let token = response.headers.valueOf("Authorization");
+    client.global.set("auth_token", token);
+%}
+
+### Get current user
+GET http://localhost:8080/user
+Authorization: {{auth_token}}
+
+### Wrong method (405)
+GET http://localhost:8080/auth/login
+
+### Wrong content type (415)
+POST http://localhost:8080/user
+Content-Type: text/plain
+
+not json
+
+### Malformed json (400)
+POST http://localhost:8080/user
+Content-Type: application/json
+
+{ this is not json }
+
+### dublicated user (409)
+POST http://localhost:8080/user
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "wrongpassword"
+}
+
+### invalid format data (400)
+POST http://localhost:8080/user
+Content-Type: application/json
+
+{
+  "email": "xandergithub.io",
+  "password": "qwert"
+}
