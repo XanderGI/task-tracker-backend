@@ -33,6 +33,22 @@ public class AuthControllerImpl implements AuthController {
         return buildSuccessResponse(accessToken);
     }
 
+    @Override
+    @PostMapping(value = "/auth/login", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Void> signIn(@Valid @RequestBody UserRequestDto dto) {
+        String accessToken = authService.signIn(dto);
+
+        return buildSuccessResponse(accessToken);
+    }
+
+    @Override
+    @PostMapping(value = "/auth/login", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+    public ResponseEntity<Void> signInForm(@Valid UserRequestDto dto) {
+        String accessToken = authService.signIn(dto);
+
+        return buildSuccessResponse(accessToken);
+    }
+
     private ResponseEntity<Void> buildSuccessResponse(String jwtToken) {
         return ResponseEntity.ok()
                 .header(HttpHeaders.AUTHORIZATION, "Bearer ".concat(jwtToken))

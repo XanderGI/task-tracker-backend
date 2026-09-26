@@ -8,4 +8,8 @@ public interface AuthController {
     ResponseEntity<Void> signUp(UserRequestDto dto);
 
     ResponseEntity<Void> signUpForm(UserRequestDto dto);
+
+    ResponseEntity<Void> signIn(UserRequestDto dto);
+
+    ResponseEntity<Void> signInForm(UserRequestDto dto);
 }

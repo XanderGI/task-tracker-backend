@@ -8,6 +8,8 @@ import io.github.xandergi.tasktracker.backend.service.AuthService;
 import io.github.xandergi.tasktracker.backend.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +19,7 @@ import org.springframework.stereotype.Service;
 public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
 
     @Override
@@ -33,6 +36,17 @@ public class AuthServiceImpl implements AuthService {
         userRepository.save(new User(normalizeEmail, passwordHash));
 
         log.info("New user registered: {}", normalizeEmail);
+
+        return jwtService.createToken(normalizeEmail);
+    }
+
+    @Override
+    public String signIn(UserRequestDto dto) {
+        String normalizeEmail = dto.email().toLowerCase().trim();
+
+        UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(normalizeEmail, dto.password());
+
+        authenticationManager.authenticate(authToken);
 
         return jwtService.createToken(normalizeEmail);
     }
