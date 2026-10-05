@@ -1,6 +1,7 @@
 package io.github.xandergi.tasktracker.backend.controller.advice;
 
 import io.github.xandergi.tasktracker.backend.dto.ErrorResponseDto;
+import io.github.xandergi.tasktracker.backend.exception.TaskNotFoundException;
 import io.github.xandergi.tasktracker.backend.exception.UserAlreadyExistException;
 import io.github.xandergi.tasktracker.backend.exception.UserNotFoundException;
 import lombok.extern.slf4j.Slf4j;
@@ -63,11 +64,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<ErrorResponseDto> handleUserNotFoundException(UserNotFoundException e) {
-        log.warn("User not found: {}", e.getMessage());
+        log.warn("User not found by id: {}", e.getUserId());
 
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(new ErrorResponseDto("User no longer exists"));
+    }
+
+    @ExceptionHandler(TaskNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> handleTaskNotFoundException(TaskNotFoundException e) {
+        log.warn("Task not found with id={} for user id={}", e.getTaskId(), e.getOwnerId());
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponseDto(e.getMessage()));
     }
 
     @ExceptionHandler(AuthenticationException.class)

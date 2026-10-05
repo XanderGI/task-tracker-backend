@@ -44,6 +44,11 @@ public class Task {
         this.owner = owner;
     }
 
+    public void editTitleAndText(String title, String text) {
+        this.title = title;
+        this.text = text;
+    }
+
     public void markFinished() {
         this.isFinished = true;
         this.finishedAt = Instant.now();

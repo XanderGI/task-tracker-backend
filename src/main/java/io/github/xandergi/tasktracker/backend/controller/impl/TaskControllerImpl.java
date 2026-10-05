@@ -2,7 +2,9 @@ package io.github.xandergi.tasktracker.backend.controller.impl;
 
 import io.github.xandergi.tasktracker.backend.controller.TaskController;
 import io.github.xandergi.tasktracker.backend.dto.TaskCreateDto;
+import io.github.xandergi.tasktracker.backend.dto.TaskEditDto;
 import io.github.xandergi.tasktracker.backend.dto.TaskResponseDto;
+import io.github.xandergi.tasktracker.backend.dto.TaskUpdateStatusDto;
 import io.github.xandergi.tasktracker.backend.security.SecurityUser;
 import io.github.xandergi.tasktracker.backend.service.TaskService;
 import jakarta.validation.Valid;
@@ -10,10 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,7 +26,7 @@ public class TaskControllerImpl implements TaskController {
     public ResponseEntity<TaskResponseDto> createTask(
             @AuthenticationPrincipal SecurityUser principal,
             @Valid @RequestBody TaskCreateDto dto
-            ) {
+    ) {
         TaskResponseDto response = taskService.createTask(principal.getId(), dto);
 
         return ResponseEntity
@@ -42,5 +41,27 @@ public class TaskControllerImpl implements TaskController {
         List<TaskResponseDto> tasksDto = taskService.getTaskList(principal.getId());
 
         return ResponseEntity.ok(tasksDto);
+    }
+
+    @Override
+    @PutMapping("/tasks/{id}")
+    public ResponseEntity<TaskResponseDto> editTask(
+            @PathVariable Long id,
+            @AuthenticationPrincipal SecurityUser principal,
+            @Valid @RequestBody TaskEditDto dto) {
+        TaskResponseDto response = taskService.editTask(id, principal.getId(), dto);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    @PatchMapping("/tasks/{id}/status")
+    public ResponseEntity<TaskResponseDto> updateStatusTask(
+            @PathVariable Long id,
+            @AuthenticationPrincipal SecurityUser principal,
+            @Valid @RequestBody TaskUpdateStatusDto dto) {
+        TaskResponseDto response = taskService.updateStatusTask(id, principal.getId(), dto);
+
+        return ResponseEntity.ok(response);
     }
 }

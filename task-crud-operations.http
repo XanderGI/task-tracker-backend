@@ -36,3 +36,22 @@ Authorization: {{auth_token}}
 GET http://localhost:8080/tasks
 Content-Type: application/json
 Authorization: {{auth_token}}
+
+### Edit task
+PUT http://localhost:8080/tasks/1
+Content-Type: application/json
+Authorization: {{auth_token}}
+
+{
+  "title": "new Title",
+  "text": "new content"
+}
+
+### Update status task
+PATCH http://localhost:8080/tasks/1/status
+Content-Type: application/json
+Authorization: {{auth_token}}
+
+{
+  "done": 1
+}
