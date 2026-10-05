@@ -1,0 +1,33 @@
+### Sign in JSON
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "email": "xander@github.io",
+  "password": "qwerty123"
+}
+
+> {%
+    let token = response.headers.valueOf("Authorization");
+    client.global.set("auth_token", token);
+%}
+
+### Create Task #1
+POST http://localhost:8080/tasks
+Content-Type: application/json
+Authorization: {{auth_token}}
+
+{
+  "title": "buy a milk",
+  "text": "go market and buy"
+}
+
+### Create Task #2
+POST http://localhost:8080/tasks
+Content-Type: application/json
+Authorization: {{auth_token}}
+
+{
+  "title": "create new task",
+  "text": "something..."
+}

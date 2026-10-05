@@ -1,0 +1,34 @@
+package io.github.xandergi.tasktracker.backend.controller.impl;
+
+import io.github.xandergi.tasktracker.backend.controller.TaskController;
+import io.github.xandergi.tasktracker.backend.dto.TaskCreateDto;
+import io.github.xandergi.tasktracker.backend.dto.TaskResponseDto;
+import io.github.xandergi.tasktracker.backend.security.SecurityUser;
+import io.github.xandergi.tasktracker.backend.service.TaskService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequiredArgsConstructor
+public class TaskControllerImpl implements TaskController {
+    private final TaskService taskService;
+
+    @Override
+    @PostMapping("/tasks")
+    public ResponseEntity<TaskResponseDto> createTask(
+            @AuthenticationPrincipal SecurityUser principal,
+            @Valid @RequestBody TaskCreateDto dto
+    ) {
+        TaskResponseDto response = taskService.createTask(principal.getId(), dto);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+    }
+}

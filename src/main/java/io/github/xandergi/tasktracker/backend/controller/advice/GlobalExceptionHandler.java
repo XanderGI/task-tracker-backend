@@ -2,6 +2,7 @@ package io.github.xandergi.tasktracker.backend.controller.advice;
 
 import io.github.xandergi.tasktracker.backend.dto.ErrorResponseDto;
 import io.github.xandergi.tasktracker.backend.exception.UserAlreadyExistException;
+import io.github.xandergi.tasktracker.backend.exception.UserNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -58,6 +59,15 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorResponseDto(e.getMessage()));
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> handleUserNotFoundException(UserNotFoundException e) {
+        log.warn("User not found: {}", e.getMessage());
+
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(new ErrorResponseDto("User no longer exists"));
     }
 
     @ExceptionHandler(AuthenticationException.class)
