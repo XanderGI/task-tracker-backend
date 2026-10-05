@@ -25,8 +25,7 @@ public class TaskControllerImpl implements TaskController {
     @PostMapping("/tasks")
     public ResponseEntity<TaskResponseDto> createTask(
             @AuthenticationPrincipal SecurityUser principal,
-            @Valid @RequestBody TaskCreateDto dto
-    ) {
+            @Valid @RequestBody TaskCreateDto dto) {
         TaskResponseDto response = taskService.createTask(principal.getId(), dto);
 
         return ResponseEntity
@@ -63,5 +62,17 @@ public class TaskControllerImpl implements TaskController {
         TaskResponseDto response = taskService.updateStatusTask(id, principal.getId(), dto);
 
         return ResponseEntity.ok(response);
+    }
+
+    @Override
+    @DeleteMapping("/tasks/{id}")
+    public ResponseEntity<Void> deleteTask(
+            @PathVariable Long id,
+            @AuthenticationPrincipal SecurityUser principal) {
+        taskService.deleteTask(id, principal.getId());
+
+        return ResponseEntity
+                .noContent()
+                .build();
     }
 }

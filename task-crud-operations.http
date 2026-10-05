@@ -48,10 +48,14 @@ Authorization: {{auth_token}}
 }
 
 ### Update status task
-PATCH http://localhost:8080/tasks/1/status
+PATCH http://localhost:8080/tasks/2/status
 Content-Type: application/json
 Authorization: {{auth_token}}
 
 {
   "done": 1
 }
+
+### delete user task
+DELETE http://localhost:8080/tasks/2
+Authorization: {{auth_token}}

@@ -16,4 +16,6 @@ public interface TaskService {
     TaskResponseDto editTask(Long taskId, Long ownerId, TaskEditDto dto);
 
     TaskResponseDto updateStatusTask(Long taskId, Long ownerId, TaskUpdateStatusDto dto);
+
+    void deleteTask(Long taskId, Long ownerId);
 }

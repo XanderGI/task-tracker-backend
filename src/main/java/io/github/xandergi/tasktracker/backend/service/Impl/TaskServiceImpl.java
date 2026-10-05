@@ -78,6 +78,14 @@ public class TaskServiceImpl implements TaskService {
         return mapper.toResponse(task);
     }
 
+    @Override
+    @Transactional
+    public void deleteTask(Long taskId, Long ownerId) {
+        Task task = getOwnedTaskOrThrow(taskId, ownerId);
+
+        taskRepository.delete(task);
+    }
+
     private Task getOwnedTaskOrThrow(Long taskId, Long ownerId) {
         return taskRepository.findByIdAndOwner_Id(taskId, ownerId)
                 .orElseThrow(() -> new TaskNotFoundException(taskId, ownerId, "Task not found"));

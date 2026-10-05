@@ -18,4 +18,6 @@ public interface TaskController {
     ResponseEntity<TaskResponseDto> editTask(Long id, SecurityUser principal, TaskEditDto dto);
 
     ResponseEntity<TaskResponseDto> updateStatusTask(Long id, SecurityUser principal, TaskUpdateStatusDto dto);
+
+    ResponseEntity<Void> deleteTask(Long id, SecurityUser principal);
 }
