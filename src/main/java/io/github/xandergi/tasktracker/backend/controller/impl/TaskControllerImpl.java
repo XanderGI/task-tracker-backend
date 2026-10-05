@@ -10,9 +10,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -24,11 +27,20 @@ public class TaskControllerImpl implements TaskController {
     public ResponseEntity<TaskResponseDto> createTask(
             @AuthenticationPrincipal SecurityUser principal,
             @Valid @RequestBody TaskCreateDto dto
-    ) {
+            ) {
         TaskResponseDto response = taskService.createTask(principal.getId(), dto);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+    @Override
+    @GetMapping("/tasks")
+    public ResponseEntity<List<TaskResponseDto>> getTaskList(
+            @AuthenticationPrincipal SecurityUser principal) {
+        List<TaskResponseDto> tasksDto = taskService.getTaskList(principal.getId());
+
+        return ResponseEntity.ok(tasksDto);
     }
 }

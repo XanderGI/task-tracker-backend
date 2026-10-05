@@ -5,7 +5,11 @@ import io.github.xandergi.tasktracker.backend.dto.TaskResponseDto;
 import io.github.xandergi.tasktracker.backend.security.SecurityUser;
 import org.springframework.http.ResponseEntity;
 
+import java.util.List;
+
 public interface TaskController {
 
     ResponseEntity<TaskResponseDto> createTask(SecurityUser principal, TaskCreateDto dto);
+
+    ResponseEntity<List<TaskResponseDto>> getTaskList(SecurityUser principal);
 }

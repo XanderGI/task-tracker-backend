@@ -31,3 +31,8 @@ Authorization: {{auth_token}}
   "title": "create new task",
   "text": "something..."
 }
+
+### Get Task List
+GET http://localhost:8080/tasks
+Content-Type: application/json
+Authorization: {{auth_token}}

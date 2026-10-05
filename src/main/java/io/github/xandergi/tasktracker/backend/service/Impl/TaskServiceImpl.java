@@ -13,6 +13,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -35,5 +37,14 @@ public class TaskServiceImpl implements TaskService {
         log.info("Task '{}' created (id={}) by user_id={}", task.getTitle(), task.getId(), user.getId());
 
         return mapper.toResponse(task);
+    }
+
+    @Override
+    public List<TaskResponseDto> getTaskList(Long ownerId) {
+        List<Task> tasks = taskRepository.findAllByOwner_Id(ownerId);
+
+        return tasks.stream()
+                .map(mapper::toResponse)
+                .toList();
     }
 }
