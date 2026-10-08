@@ -39,7 +39,7 @@ public class AuthServiceImpl implements AuthService {
 
         log.info("New user registered: {}", normalizeEmail);
 
-        publisher.sentWelcomeMessage(normalizeEmail);
+        publisher.sendWelcomeMessage(normalizeEmail);
 
         return jwtService.createToken(normalizeEmail);
     }

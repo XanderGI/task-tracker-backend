@@ -23,7 +23,7 @@ public class EmailNotificationPublisherImpl implements EmailNotificationPublishe
     private final KafkaTemplate<String, WelcomeMessageEvent> kafkaTemplate;
 
     @Override
-    public void sentWelcomeMessage(String email) {
+    public void sendWelcomeMessage(String email) {
         WelcomeMessageEvent event = new WelcomeMessageEvent(email, WELCOME_TITLE, WELCOME_TEXT);
 
         kafkaTemplate.send(emailSenderTopic, email, event)
