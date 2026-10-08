@@ -3,6 +3,7 @@ package io.github.xandergi.tasktracker.backend.service.Impl;
 import io.github.xandergi.tasktracker.backend.dto.UserRequestDto;
 import io.github.xandergi.tasktracker.backend.entity.User;
 import io.github.xandergi.tasktracker.backend.exception.UserAlreadyExistException;
+import io.github.xandergi.tasktracker.backend.infra.EmailNotificationPublisher;
 import io.github.xandergi.tasktracker.backend.repository.UserRepository;
 import io.github.xandergi.tasktracker.backend.service.AuthService;
 import io.github.xandergi.tasktracker.backend.service.JwtService;
@@ -21,6 +22,7 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final EmailNotificationPublisher publisher;
 
     @Override
     public String signUp(UserRequestDto dto) {
@@ -36,6 +38,8 @@ public class AuthServiceImpl implements AuthService {
         userRepository.save(new User(normalizeEmail, passwordHash));
 
         log.info("New user registered: {}", normalizeEmail);
+
+        publisher.sentWelcomeMessage(normalizeEmail);
 
         return jwtService.createToken(normalizeEmail);
     }
