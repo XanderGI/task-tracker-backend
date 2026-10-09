@@ -1,7 +1,7 @@
 package io.github.xandergi.tasktracker.backend.infra.impl;
 
 import io.github.xandergi.tasktracker.backend.event.WelcomeMessageEvent;
-import io.github.xandergi.tasktracker.backend.infra.EmailNotificationPublisher;
+import io.github.xandergi.tasktracker.backend.service.EmailNotificationPublisher;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
