@@ -1,7 +1,9 @@
 package io.github.xandergi.tasktracker.backend.security;
 
+import io.github.xandergi.tasktracker.backend.security.jwt.InternalJwtAuthenticationFilter;
 import io.github.xandergi.tasktracker.backend.security.jwt.JwtAuthenticationEntryPoint;
 import io.github.xandergi.tasktracker.backend.security.jwt.JwtAuthenticationFilter;
+import io.github.xandergi.tasktracker.backend.service.InternalJwtService;
 import io.github.xandergi.tasktracker.backend.service.JwtService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -36,20 +38,24 @@ public class SecurityConfiguration {
     public SecurityFilterChain filterChain(HttpSecurity http,
                                            JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint,
                                            JwtService jwtService,
+                                           InternalJwtService internalJwtService,
                                            UserDetailsService userDetailsService) {
         JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(jwtService, userDetailsService);
+        InternalJwtAuthenticationFilter internalJwtFilter = new InternalJwtAuthenticationFilter(internalJwtService);
 
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/user").permitAll()
                         .requestMatchers("/auth/login").permitAll()
+                        .requestMatchers("/internal/**").hasRole("SERVICE")
                         .anyRequest().authenticated())
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint(jwtAuthenticationEntryPoint))
                 .sessionManagement(sessionManager -> sessionManager
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(internalJwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 }
