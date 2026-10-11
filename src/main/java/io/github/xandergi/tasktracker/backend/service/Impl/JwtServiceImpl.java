@@ -51,5 +51,4 @@ public class JwtServiceImpl implements JwtService {
                 .getPayload()
                 .getSubject();
     }
-
 }
