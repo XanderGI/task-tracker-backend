@@ -1,9 +1,6 @@
 package io.github.xandergi.tasktracker.backend.service.Impl;
 
-import io.github.xandergi.tasktracker.backend.dto.TaskCreateDto;
-import io.github.xandergi.tasktracker.backend.dto.TaskEditDto;
-import io.github.xandergi.tasktracker.backend.dto.TaskResponseDto;
-import io.github.xandergi.tasktracker.backend.dto.TaskUpdateStatusDto;
+import io.github.xandergi.tasktracker.backend.dto.*;
 import io.github.xandergi.tasktracker.backend.entity.Task;
 import io.github.xandergi.tasktracker.backend.entity.User;
 import io.github.xandergi.tasktracker.backend.exception.TaskNotFoundException;
@@ -17,7 +14,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -84,6 +84,37 @@ public class TaskServiceImpl implements TaskService {
         Task task = getOwnedTaskOrThrow(taskId, ownerId);
 
         taskRepository.delete(task);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<UserTasksReportDto> buildReport(Instant since) {
+        List<Task> tasks = taskRepository.findTasksForReport(since);
+
+        return groupByUser(tasks);
+    }
+
+    private List<UserTasksReportDto> groupByUser(List<Task> tasks) {
+        return tasks.stream()
+                .collect(Collectors.groupingBy(Task::getOwner))
+                .entrySet().stream()
+                .map(entry -> toUserReport(entry.getKey(), entry.getValue()))
+                .toList();
+    }
+
+    private UserTasksReportDto toUserReport(User user, List<Task> userTasks) {
+        Map<Boolean, List<Task>> splitTasks = userTasks.stream()
+                .collect(Collectors.partitioningBy(Task::isFinished));
+
+        List<TaskReportDto> completed = splitTasks.get(true).stream()
+                .map(mapper::toTaskReport)
+                .toList();
+
+        List<TaskReportDto> pending = splitTasks.get(false).stream()
+                .map(mapper::toTaskReport)
+                .toList();
+
+        return new UserTasksReportDto(user.getEmail(), completed, pending);
     }
 
     private Task getOwnedTaskOrThrow(Long taskId, Long ownerId) {
