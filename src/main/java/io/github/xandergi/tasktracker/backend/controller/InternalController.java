@@ -1,0 +1,12 @@
+package io.github.xandergi.tasktracker.backend.controller;
+
+import io.github.xandergi.tasktracker.backend.dto.UserTasksReportDto;
+import org.springframework.http.ResponseEntity;
+
+import java.time.Instant;
+import java.util.List;
+
+public interface InternalController {
+
+    ResponseEntity<List<UserTasksReportDto>> getTasksReport(Instant since);
+}
