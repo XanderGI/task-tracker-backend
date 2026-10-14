@@ -1,5 +1,6 @@
 package io.github.xandergi.tasktracker.backend.mapper;
 
+import io.github.xandergi.tasktracker.backend.dto.TaskReportDto;
 import io.github.xandergi.tasktracker.backend.dto.TaskResponseDto;
 import io.github.xandergi.tasktracker.backend.entity.Task;
 import org.springframework.stereotype.Component;
@@ -14,6 +15,14 @@ public class TaskMapper {
                 task.getText(),
                 task.isFinished(),
                 task.getFinishedAt()
+        );
+    }
+
+    public TaskReportDto toTaskReport(Task task) {
+        return new TaskReportDto(
+                task.getTitle(),
+                task.getText(),
+                task.isFinished() ? task.getFinishedAt() : task.getCreatedAt()
         );
     }
 }
