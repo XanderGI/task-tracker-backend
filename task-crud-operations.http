@@ -59,3 +59,11 @@ Authorization: {{auth_token}}
 ### delete user task
 DELETE http://localhost:8080/tasks/2
 Authorization: {{auth_token}}
+
+### get all tasks users (200)
+GET http://localhost:8080/internal/users/tasks?since=2026-10-13T00:00:00Z
+Authorization: Bearer <token> # need generate token and paste here
+
+### incorrect format (400)
+GET http://localhost:8080/internal/users/tasks?since=yesterday
+Authorization: Bearer <token> # need generate token and paste here
