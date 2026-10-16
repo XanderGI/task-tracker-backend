@@ -1,4 +1,4 @@
-package io.github.xandergi.tasktracker.backend.infra.impl;
+package io.github.xandergi.tasktracker.backend.publisher.impl;
 
 import io.github.xandergi.tasktracker.backend.event.WelcomeMessageEvent;
 import io.github.xandergi.tasktracker.backend.service.EmailNotificationPublisher;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class EmailNotificationPublisherImpl implements EmailNotificationPublisher {
-    public static final String WELCOME_TITLE = "Welcome to Task Tracker!" ;
+    public static final String WELCOME_TITLE = "Welcome to Task Tracker!";
     public static final String WELCOME_TEXT = """
             Hello! Your registration on Task Tracker was successful.
             """.stripTrailing();
