@@ -28,8 +28,18 @@ Content-Type: application/json
 Authorization: {{auth_token}}
 
 {
-  "title": "create new task",
-  "text": "something..."
+  "title": "test task report Task#1",
+  "text": "test content"
+}
+
+### Create Task #3
+POST http://localhost:8080/tasks
+Content-Type: application/json
+Authorization: {{auth_token}}
+
+{
+  "title": "test task report Task#2",
+  "text": "test content#2"
 }
 
 ### Get Task List
@@ -48,7 +58,7 @@ Authorization: {{auth_token}}
 }
 
 ### Update status task
-PATCH http://localhost:8080/tasks/2/status
+PATCH http://localhost:8080/tasks/1/status
 Content-Type: application/json
 Authorization: {{auth_token}}
 
