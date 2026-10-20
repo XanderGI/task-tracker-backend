@@ -32,7 +32,7 @@ public class KafkaConfiguration {
 
     @Bean
     NewTopic summarizationResponseTopic(
-            @Value("${app.kafka.topics.summarization-response}") String topicName
+            @Value("${app.kafka.topics.summarization-responses}") String topicName
     ) {
         return TopicBuilder.name(topicName)
                 .partitions(1)
