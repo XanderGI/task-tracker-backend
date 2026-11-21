@@ -1,9 +1,9 @@
 package io.github.xandergi.tasktracker.backend.controller;
 
-import io.github.xandergi.tasktracker.backend.dto.TaskCreateDto;
-import io.github.xandergi.tasktracker.backend.dto.TaskEditDto;
-import io.github.xandergi.tasktracker.backend.dto.TaskResponseDto;
-import io.github.xandergi.tasktracker.backend.dto.TaskUpdateStatusDto;
+import io.github.xandergi.tasktracker.backend.dto.request.TaskCreateDto;
+import io.github.xandergi.tasktracker.backend.dto.request.TaskEditDto;
+import io.github.xandergi.tasktracker.backend.dto.response.TaskResponseDto;
+import io.github.xandergi.tasktracker.backend.dto.request.TaskUpdateStatusDto;
 import io.github.xandergi.tasktracker.backend.security.SecurityUser;
 import org.springframework.http.ResponseEntity;
 

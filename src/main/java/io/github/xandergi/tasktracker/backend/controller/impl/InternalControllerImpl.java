@@ -1,7 +1,7 @@
 package io.github.xandergi.tasktracker.backend.controller.impl;
 
 import io.github.xandergi.tasktracker.backend.controller.InternalController;
-import io.github.xandergi.tasktracker.backend.dto.UserTasksReportDto;
+import io.github.xandergi.tasktracker.backend.dto.response.UserTasksReportDto;
 import io.github.xandergi.tasktracker.backend.service.TaskService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

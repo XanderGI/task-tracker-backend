@@ -1,6 +1,6 @@
 package io.github.xandergi.tasktracker.backend.controller.advice;
 
-import io.github.xandergi.tasktracker.backend.dto.ErrorResponseDto;
+import io.github.xandergi.tasktracker.backend.dto.response.ErrorResponseDto;
 import io.github.xandergi.tasktracker.backend.exception.TaskNotFoundException;
 import io.github.xandergi.tasktracker.backend.exception.UserAlreadyExistException;
 import io.github.xandergi.tasktracker.backend.exception.UserNotFoundException;

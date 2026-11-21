@@ -1,7 +1,7 @@
 package io.github.xandergi.tasktracker.backend.mapper;
 
-import io.github.xandergi.tasktracker.backend.dto.TaskReportDto;
-import io.github.xandergi.tasktracker.backend.dto.TaskResponseDto;
+import io.github.xandergi.tasktracker.backend.dto.response.TaskReportDto;
+import io.github.xandergi.tasktracker.backend.dto.response.TaskResponseDto;
 import io.github.xandergi.tasktracker.backend.entity.Task;
 import org.springframework.stereotype.Component;
 

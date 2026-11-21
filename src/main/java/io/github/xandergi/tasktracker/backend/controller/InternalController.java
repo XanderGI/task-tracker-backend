@@ -1,6 +1,6 @@
 package io.github.xandergi.tasktracker.backend.controller;
 
-import io.github.xandergi.tasktracker.backend.dto.UserTasksReportDto;
+import io.github.xandergi.tasktracker.backend.dto.response.UserTasksReportDto;
 import org.springframework.http.ResponseEntity;
 
 import java.time.Instant;

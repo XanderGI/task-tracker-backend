@@ -1,6 +1,6 @@
 package io.github.xandergi.tasktracker.backend.service.Impl;
 
-import io.github.xandergi.tasktracker.backend.dto.UserResponseDto;
+import io.github.xandergi.tasktracker.backend.dto.response.UserResponseDto;
 import io.github.xandergi.tasktracker.backend.security.SecurityUser;
 import io.github.xandergi.tasktracker.backend.service.UserService;
 import org.springframework.stereotype.Service;

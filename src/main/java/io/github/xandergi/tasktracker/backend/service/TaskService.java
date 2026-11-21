@@ -1,6 +1,10 @@
 package io.github.xandergi.tasktracker.backend.service;
 
-import io.github.xandergi.tasktracker.backend.dto.*;
+import io.github.xandergi.tasktracker.backend.dto.request.TaskCreateDto;
+import io.github.xandergi.tasktracker.backend.dto.request.TaskEditDto;
+import io.github.xandergi.tasktracker.backend.dto.request.TaskUpdateStatusDto;
+import io.github.xandergi.tasktracker.backend.dto.response.TaskResponseDto;
+import io.github.xandergi.tasktracker.backend.dto.response.UserTasksReportDto;
 
 import java.time.Instant;
 import java.util.List;

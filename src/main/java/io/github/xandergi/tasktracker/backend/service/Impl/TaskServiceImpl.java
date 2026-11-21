@@ -1,6 +1,11 @@
 package io.github.xandergi.tasktracker.backend.service.Impl;
 
-import io.github.xandergi.tasktracker.backend.dto.*;
+import io.github.xandergi.tasktracker.backend.dto.request.TaskCreateDto;
+import io.github.xandergi.tasktracker.backend.dto.request.TaskEditDto;
+import io.github.xandergi.tasktracker.backend.dto.request.TaskUpdateStatusDto;
+import io.github.xandergi.tasktracker.backend.dto.response.TaskReportDto;
+import io.github.xandergi.tasktracker.backend.dto.response.TaskResponseDto;
+import io.github.xandergi.tasktracker.backend.dto.response.UserTasksReportDto;
 import io.github.xandergi.tasktracker.backend.entity.Task;
 import io.github.xandergi.tasktracker.backend.entity.User;
 import io.github.xandergi.tasktracker.backend.exception.TaskNotFoundException;
