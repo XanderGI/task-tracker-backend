@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-latest-reports-table
+      author: XanderGI
+      changes:
+        - createTable:
+            tableName: latest_reports
+            columns:
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: request_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: requested_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+              - column:
+                  name: generated_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+              - column:
+                  name: text
+                  type: text
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            constraintName: fk_latest_reports_user_id
+            baseTableName: latest_reports
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
