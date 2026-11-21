@@ -1,6 +1,7 @@
 package io.github.xandergi.tasktracker.backend.controller.advice;
 
 import io.github.xandergi.tasktracker.backend.dto.response.ErrorResponseDto;
+import io.github.xandergi.tasktracker.backend.exception.ReportOwnerNotFoundException;
 import io.github.xandergi.tasktracker.backend.exception.TaskNotFoundException;
 import io.github.xandergi.tasktracker.backend.exception.UserAlreadyExistException;
 import io.github.xandergi.tasktracker.backend.exception.UserNotFoundException;
@@ -69,6 +70,15 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(new ErrorResponseDto("User no longer exists"));
+    }
+
+    @ExceptionHandler(ReportOwnerNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> handleReportOwnerNotFoundException(
+            ReportOwnerNotFoundException e
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponseDto(e.getMessage()));
     }
 
     @ExceptionHandler(TaskNotFoundException.class)
