@@ -1,6 +1,6 @@
 package io.github.xandergi.tasktracker.backend.service.Impl;
 
-import io.github.xandergi.tasktracker.backend.dto.UserRequestDto;
+import io.github.xandergi.tasktracker.backend.dto.request.UserRequestDto;
 import io.github.xandergi.tasktracker.backend.entity.User;
 import io.github.xandergi.tasktracker.backend.exception.UserAlreadyExistException;
 import io.github.xandergi.tasktracker.backend.service.EmailNotificationPublisher;

@@ -1,4 +1,4 @@
-package io.github.xandergi.tasktracker.backend.dto;
+package io.github.xandergi.tasktracker.backend.dto.response;
 
 import java.util.List;
 

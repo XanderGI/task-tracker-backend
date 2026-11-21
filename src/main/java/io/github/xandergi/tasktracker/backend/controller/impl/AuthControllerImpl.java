@@ -1,7 +1,7 @@
 package io.github.xandergi.tasktracker.backend.controller.impl;
 
 import io.github.xandergi.tasktracker.backend.controller.AuthController;
-import io.github.xandergi.tasktracker.backend.dto.UserRequestDto;
+import io.github.xandergi.tasktracker.backend.dto.request.UserRequestDto;
 import io.github.xandergi.tasktracker.backend.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

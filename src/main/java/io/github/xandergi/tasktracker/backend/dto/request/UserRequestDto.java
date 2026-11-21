@@ -1,4 +1,4 @@
-package io.github.xandergi.tasktracker.backend.dto;
+package io.github.xandergi.tasktracker.backend.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

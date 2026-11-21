@@ -1,6 +1,6 @@
 package io.github.xandergi.tasktracker.backend.security.jwt;
 
-import io.github.xandergi.tasktracker.backend.dto.ErrorResponseDto;
+import io.github.xandergi.tasktracker.backend.dto.response.ErrorResponseDto;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
