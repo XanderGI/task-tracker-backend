@@ -18,7 +18,7 @@ Java 17, Spring Boot, Spring MVC, Spring Security с JWT, Spring Data JPA, Postg
 
 ## Запуск
 
-Готовый Docker-образ используется в общем Compose. [Запуск полного стека](https://github.com/XanderGI/task-tracker-deploy#полный-стек).
+Backend запускается в составе Task Tracker. Docker Compose и инструкция запуска всего проекта находятся в [`task-tracker-deploy`](https://github.com/XanderGI/task-tracker-deploy#полный-стек).
 
 Для локального запуска нужны PostgreSQL (`localhost:5430`, база `postgres_db`) и Kafka (`localhost:9094`). Задайте `JWT_SECRET_PHRASE` и `INTERNAL_JWT_SECRET_PHRASE` в окружении приложения. Если меняли учётные данные PostgreSQL в Compose, передайте те же `DB_USERNAME` и `DB_PASSWORD`. [Запуск из исходников](https://github.com/XanderGI/task-tracker-deploy#локальная-инфраструктура).
 
