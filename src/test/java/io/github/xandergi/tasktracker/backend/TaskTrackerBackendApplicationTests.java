@@ -1,13 +1,12 @@
 package io.github.xandergi.tasktracker.backend;
 
+import io.github.xandergi.tasktracker.backend.support.AbstractBackendApiTest;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class TaskTrackerBackendApplicationTests {
+class TaskTrackerBackendApplicationTests extends AbstractBackendApiTest {
 
-	@Test
-	void contextLoads() {
-	}
+    @Test
+    void contextLoads() {
+    }
 
 }
