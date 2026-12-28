@@ -19,24 +19,4 @@ public class KafkaConfiguration {
                 .replicas(1)
                 .build();
     }
-
-    @Bean
-    NewTopic summarizationRequestTopic(
-            @Value("${app.kafka.topics.summarization-requests}") String topicName
-    ) {
-        return TopicBuilder.name(topicName)
-                .partitions(1)
-                .replicas(1)
-                .build();
-    }
-
-    @Bean
-    NewTopic summarizationResponseTopic(
-            @Value("${app.kafka.topics.summarization-responses}") String topicName
-    ) {
-        return TopicBuilder.name(topicName)
-                .partitions(1)
-                .replicas(1)
-                .build();
-    }
 }
