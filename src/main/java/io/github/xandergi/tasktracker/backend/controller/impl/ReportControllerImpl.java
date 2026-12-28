@@ -19,7 +19,8 @@ public class ReportControllerImpl implements ReportController {
     @GetMapping("/reports/latest")
     public ResponseEntity<LatestReportDto> getLatestReport(
             @AuthenticationPrincipal SecurityUser principal) {
+        LatestReportDto response = reportService.getLatestReport(principal.getId());
 
-        return ResponseEntity.of(reportService.getLatestReport(principal.getId()));
+        return ResponseEntity.ok(response);
     }
 }

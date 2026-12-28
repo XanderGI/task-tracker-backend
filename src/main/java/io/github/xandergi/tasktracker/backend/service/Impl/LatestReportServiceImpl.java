@@ -3,6 +3,7 @@ package io.github.xandergi.tasktracker.backend.service.Impl;
 import io.github.xandergi.tasktracker.backend.dto.request.LatestReportWriteDto;
 import io.github.xandergi.tasktracker.backend.dto.response.LatestReportDto;
 import io.github.xandergi.tasktracker.backend.entity.User;
+import io.github.xandergi.tasktracker.backend.exception.ReportNotFoundException;
 import io.github.xandergi.tasktracker.backend.exception.ReportOwnerNotFoundException;
 import io.github.xandergi.tasktracker.backend.repository.LatestReportRepository;
 import io.github.xandergi.tasktracker.backend.repository.UserRepository;
@@ -10,8 +11,6 @@ import io.github.xandergi.tasktracker.backend.service.LatestReportService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -38,8 +37,9 @@ public class LatestReportServiceImpl implements LatestReportService {
 
     @Override
     @Transactional(readOnly = true)
-    public Optional<LatestReportDto> getLatestReport(Long userId) {
+    public LatestReportDto getLatestReport(Long userId) {
         return reportRepository.findById(userId)
-                .map(report -> new LatestReportDto(report.getGeneratedAt(), report.getText()));
+                .map(report -> new LatestReportDto(report.getGeneratedAt(), report.getText()))
+                .orElseThrow(() -> new ReportNotFoundException("Latest report not found"));
     }
 }
