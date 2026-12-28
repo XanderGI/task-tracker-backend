@@ -50,8 +50,11 @@ public class Task {
     }
 
     public void markFinished() {
+        if (!this.isFinished) {
+            this.finishedAt = Instant.now();
+        }
+
         this.isFinished = true;
-        this.finishedAt = Instant.now();
     }
 
     public void markUnfinished() {
