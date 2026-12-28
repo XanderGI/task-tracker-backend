@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public interface TaskRepository extends JpaRepository<Task, Long> {
 
-    List<Task> findAllByOwner_Id(Long ownerId);
+    List<Task> findAllByOwner_IdOrderByCreatedAtDesc(Long ownerId);
 
     Optional<Task> findByIdAndOwner_Id(Long taskId, Long ownerId);
 

@@ -52,7 +52,7 @@ public class TaskServiceImpl implements TaskService {
     @Override
     @Transactional(readOnly = true)
     public List<TaskResponseDto> getTaskList(Long ownerId) {
-        List<Task> tasks = taskRepository.findAllByOwner_Id(ownerId);
+        List<Task> tasks = taskRepository.findAllByOwner_IdOrderByCreatedAtDesc(ownerId);
 
         return tasks.stream()
                 .map(mapper::toResponse)
