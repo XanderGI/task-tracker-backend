@@ -9,7 +9,6 @@ import io.github.xandergi.tasktracker.backend.dto.response.UserTasksReportDto;
 import io.github.xandergi.tasktracker.backend.entity.Task;
 import io.github.xandergi.tasktracker.backend.entity.User;
 import io.github.xandergi.tasktracker.backend.exception.TaskNotFoundException;
-import io.github.xandergi.tasktracker.backend.exception.UserNotFoundException;
 import io.github.xandergi.tasktracker.backend.mapper.TaskMapper;
 import io.github.xandergi.tasktracker.backend.repository.TaskRepository;
 import io.github.xandergi.tasktracker.backend.repository.UserRepository;
@@ -35,8 +34,7 @@ public class TaskServiceImpl implements TaskService {
     @Override
     @Transactional
     public TaskResponseDto createTask(Long ownerId, TaskCreateDto dto) {
-        User user = userRepository.findById(ownerId)
-                .orElseThrow(() -> new UserNotFoundException(ownerId, "User not found"));
+        User user = userRepository.getReferenceById(ownerId);
 
         Task task = taskRepository.save(new Task(
                 dto.title(),
